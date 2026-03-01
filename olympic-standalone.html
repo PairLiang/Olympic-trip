@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>🏔️ Olympic Peninsula Family Trip — Apr 7-10</title>
+<style>
+  :root {
+    --green: #2d6a4f;
+    --teal: #1b4332;
+    --sky: #0077b6;
+    --sand: #f4a261;
+    --cream: #fefae0;
+    --moss: #52b788;
+    --card: #ffffff;
+    --accent: #e76f51;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html { scroll-behavior:smooth; }
+  body { font-family:-apple-system,'Segoe UI',sans-serif; background:var(--cream); color:#2c3e50; font-size:16px; }
+
+  /* HERO */
+  .hero {
+    background:linear-gradient(135deg,#1b4332 0%,#2d6a4f 40%,#0077b6 100%);
+    color:white; padding:40px 20px 30px; text-align:center; position:relative; overflow:hidden;
+  }
+  .hero::before {
+    content:''; position:absolute; inset:0;
+    background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events:none;
+  }
+  .hero h1 { font-size:1.75em; font-weight:800; letter-spacing:-0.5px; text-shadow:0 2px 8px rgba(0,0,0,.3); position:relative; }
+  .hero .sub { opacity:.85; font-size:.95em; margin-top:6px; position:relative; }
+  .hero .badges { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-top:14px; position:relative; }
+  .badge { background:rgba(255,255,255,.18); border-radius:20px; padding:5px 12px; font-size:.78em; font-weight:600; backdrop-filter:blur(4px); }
+
+  /* TABS */
+  .tabs { display:flex; overflow-x:auto; background:#1b4332; gap:2px; padding:0 6px; scrollbar-width:none; position:sticky; top:0; z-index:100; }
+  .tabs::-webkit-scrollbar { display:none; }
+  .tab { flex:0 0 auto; padding:13px 14px; color:rgba(255,255,255,.65); font-size:.78em; font-weight:700; cursor:pointer; border-bottom:3px solid transparent; transition:all .2s; white-space:nowrap; }
+  .tab.active { color:#fff; border-bottom-color:var(--sand); }
+
+  /* PAGES */
+  .page { display:none; padding:18px 14px 80px; max-width:680px; margin:0 auto; }
+  .page.active { display:block; }
+
+  /* CARDS */
+  .card { background:#eaf4ee; border-radius:14px; padding:18px; margin-bottom:14px; box-shadow:0 2px 12px rgba(0,0,0,.07); border-left:4px solid var(--green); }
+  .card.sky { background:#e3f2fd; border-left-color:var(--sky); }
+  .card.sand { background:#fff3e0; border-left-color:var(--sand); }
+  .card.accent { background:#fdecea; border-left-color:var(--accent); }
+  .card.moss { background:#e8f5e9; border-left-color:var(--moss); }
+  .card h3 { font-size:.95em; font-weight:800; color:var(--teal); margin-bottom:8px; display:flex; align-items:center; gap:6px; }
+  .card p, .card li { font-size:.88em; line-height:1.65; color:#2a2a2a; font-weight:500; }
+  .card ul { padding-left:18px; margin-top:6px; }
+  .card li { margin-bottom:5px; }
+
+  /* DAY HEADER */
+  .day-header { background:linear-gradient(90deg,var(--green),var(--sky)); color:white; border-radius:12px; padding:14px 18px; margin-bottom:14px; display:flex; align-items:center; gap:12px; }
+  .day-header .day-num { font-size:2em; font-weight:900; opacity:.8; }
+  .day-header .day-info h2 { font-size:1.05em; font-weight:700; }
+  .day-header .day-info p { font-size:.8em; opacity:.85; margin-top:2px; }
+
+  /* SECTION TITLE */
+  .section-title { font-size:.75em; font-weight:800; text-transform:uppercase; letter-spacing:1.2px; color:#6d3b1f; margin:18px 0 10px; background:#f5e0d0; display:inline-block; padding:4px 12px; border-radius:20px; }
+
+  /* SPOT CARDS */
+  .spot { background:#f0faf4; border-radius:12px; padding:15px; margin-bottom:12px; box-shadow:0 2px 8px rgba(0,0,0,.07); }
+  .spot-head { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px; gap:8px; }
+  .spot-title { font-weight:800; font-size:.92em; color:var(--teal); }
+  .spot-time { background:#d6efe0; border-radius:20px; padding:3px 10px; font-size:.72em; font-weight:700; color:var(--green); white-space:nowrap; flex-shrink:0; }
+  .spot p { font-size:.84em; color:#2a2a2a; line-height:1.55; font-weight:500; }
+  .spot .history { font-size:.78em; color:#555; font-style:italic; font-weight:500; margin-top:6px; border-left:3px solid var(--moss); padding-left:8px; }
+  .spot .tip { font-size:.78em; color:var(--accent); font-weight:700; margin-top:6px; }
+
+  /* MAP & ACTION BUTTONS */
+  .map-btn { display:inline-flex; align-items:center; gap:5px; margin-top:8px; margin-right:4px; background:var(--sky); color:white; border:none; border-radius:20px; padding:6px 14px; font-size:.76em; font-weight:700; cursor:pointer; text-decoration:none; -webkit-user-select:none; }
+  .map-btn:active { opacity:.8; }
+
+  /* FERRY BOX */
+  .ferry-box { background:linear-gradient(135deg,#0077b6 0%,#023e8a 100%); color:white; border-radius:14px; padding:18px; margin-bottom:14px; }
+  .ferry-box h3 { font-size:1em; font-weight:800; margin-bottom:12px; display:flex; align-items:center; gap:6px; }
+  .ferry-row { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,.15); font-size:.84em; gap:8px; }
+  .ferry-row:last-child { border-bottom:none; }
+  .ferry-row span:first-child { opacity:.85; }
+  .ferry-row span:last-child { font-weight:700; text-align:right; }
+  .btn-link { display:inline-flex; align-items:center; gap:5px; background:rgba(255,255,255,.2); color:white; border-radius:20px; padding:7px 14px; font-size:.8em; font-weight:700; text-decoration:none; margin-top:8px; margin-right:6px; cursor:pointer; border:none; }
+  .peak-warn { background:rgba(255,255,255,.12); border-radius:8px; padding:10px 12px; font-size:.8em; margin-top:10px; line-height:1.6; }
+
+  /* WEATHER GRID */
+  .weather-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:14px; }
+  .w-card { background:#e3f2fd; border-radius:12px; padding:14px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+  .w-icon { font-size:2em; }
+  .w-label { font-size:.75em; color:#555; font-weight:500; margin-top:4px; }
+  .w-val { font-size:.95em; font-weight:800; color:var(--teal); }
+
+  /* PACK LIST */
+  .pack-list { background:#e8f4fd; border-radius:12px; padding:16px; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+  .pack-list h3 { font-size:.92em; font-weight:800; color:var(--teal); margin-bottom:10px; }
+  .pack-section { font-size:.72em; font-weight:800; color:#888; text-transform:uppercase; letter-spacing:.8px; margin:10px 0 4px; }
+  .pack-item { display:flex; align-items:center; gap:8px; padding:7px 0; border-bottom:1px solid #cce4f6; font-size:.85em; font-weight:500; color:#2a2a2a; }
+  .pack-item:last-child { border-bottom:none; }
+  .pack-icon { width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.95em; flex-shrink:0; }
+  .must { background:#ffe8e0; }
+  .good { background:#e8f4f0; }
+  .nice { background:#fff3e0; }
+
+  /* MEAL LABELS */
+  .meal-label { font-size:.7em; font-weight:700; text-transform:uppercase; letter-spacing:.8px; color:white; border-radius:20px; padding:3px 10px; display:inline-block; margin-bottom:6px; }
+  .meal-label.b { background:#e76f51; }
+  .meal-label.l { background:#2a9d8f; }
+  .meal-label.d { background:#264653; }
+  .meal-name { font-weight:800; font-size:.92em; color:var(--teal); }
+  .meal-note { font-size:.8em; color:#2a2a2a; font-weight:500; margin-top:3px; line-height:1.5; }
+  .meal-rating { color:#f4a261; font-size:.82em; font-weight:600; margin-top:2px; }
+
+  /* AIRBNB */
+  .airbnb-card { background:white; border-radius:14px; padding:16px; margin-bottom:12px; box-shadow:0 2px 8px rgba(0,0,0,.07); border:2px solid #ff5a5f; }
+  .airbnb-card h4 { color:#ff5a5f; font-weight:800; font-size:.92em; margin-bottom:6px; }
+  .airbnb-card p { font-size:.84em; color:#2a2a2a; font-weight:500; line-height:1.5; margin-bottom:8px; }
+  .airbnb-btn { display:inline-block; background:#ff5a5f; color:white; padding:8px 16px; border-radius:20px; font-size:.82em; font-weight:700; text-decoration:none; }
+
+  /* TIPS */
+  .tip-item { display:flex; gap:12px; align-items:flex-start; padding:11px 0; border-bottom:1px solid #ddeedd; }
+  .tip-item:last-child { border-bottom:none; }
+  .tip-icon { font-size:1.3em; flex-shrink:0; margin-top:2px; }
+  .tip-text { font-size:.85em; color:#2a2a2a; font-weight:500; line-height:1.55; }
+  .tip-text strong { color:var(--teal); }
+
+  /* LINKS */
+  .links-card a { display:block; padding:9px 0; font-size:.88em; color:var(--sky); text-decoration:none; border-bottom:1px solid #cde8f7; font-weight:600; }
+  .links-card a:last-child { border-bottom:none; }
+
+  /* TAGS */
+  .tag { display:inline-block; background:var(--cream); border:1px solid #d0d0d0; border-radius:20px; padding:2px 8px; font-size:.7em; margin:2px 2px 0 0; color:#555; font-weight:600; }
+  .tag.kids { background:#fff3e0; border-color:#f4a261; color:#c05400; }
+  .tag.wow  { background:#e8f4ff; border-color:#90c0ff; color:#0044aa; }
+
+  /* COST TABLE */
+  .cost-row { display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px solid #d0e8d8; font-size:.86em; font-weight:500; }
+  .cost-row:last-child { border-bottom:none; font-weight:800; font-size:.92em; color:var(--teal); }
+
+  /* AUDIO GUIDE */
+  .audio-card { background:linear-gradient(135deg,#2d6a4f,#1b4332); color:white; border-radius:14px; padding:16px; margin-bottom:14px; }
+  .audio-card h4 { font-size:.95em; font-weight:800; margin-bottom:6px; }
+  .audio-script { font-size:.82em; opacity:.88; line-height:1.6; margin-bottom:10px; max-height:72px; overflow:hidden; transition:max-height .3s; }
+  .audio-script.expanded { max-height:600px; }
+  .audio-controls { display:flex; gap:7px; flex-wrap:wrap; align-items:center; }
+  .play-btn { display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,.22); border:1px solid rgba(255,255,255,.35); color:white; padding:8px 16px; border-radius:20px; font-size:.8em; font-weight:700; cursor:pointer; }
+  .speed-btn { background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.25); color:white; border-radius:20px; padding:6px 10px; font-size:.73em; font-weight:700; cursor:pointer; }
+  .speed-btn.active { background:rgba(255,255,255,.35); }
+  .read-toggle { background:none; border:none; color:rgba(255,255,255,.75); font-size:.73em; cursor:pointer; padding:6px 0; text-decoration:underline; }
+  .progress-bar { width:100%; height:4px; background:rgba(255,255,255,.2); border-radius:2px; margin-top:10px; overflow:hidden; display:none; }
+  .progress-fill { height:100%; background:var(--sand); width:0%; transition:width .3s; border-radius:2px; }
+
+  /* MOBILE SAFE AREA */
+  @supports (padding-bottom: env(safe-area-inset-bottom)) {
+    .page { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>🏔️ Olympic Peninsula Family Adventure</h1>
+  <p class="sub">April 7–10, 2025 · Seattle → Olympic National Park</p>
+  <div class="badges">
+    <span class="badge">🚗 Drive + Ferry</span>
+    <span class="badge">👨‍👩‍👦‍👦 2 Adults + 2 Boys (8 &amp; 11)</span>
+    <span class="badge">🌲 4 Days / 3 Nights</span>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="showPage('overview')">📋 Overview</div>
+  <div class="tab" onclick="showPage('ferry')">⛴️ Ferry</div>
+  <div class="tab" onclick="showPage('day1')">Day 1</div>
+  <div class="tab" onclick="showPage('day2')">Day 2</div>
+  <div class="tab" onclick="showPage('day3')">Day 3</div>
+  <div class="tab" onclick="showPage('day4')">Day 4</div>
+  <div class="tab" onclick="showPage('restaurants')">🍽️ Meals</div>
+  <div class="tab" onclick="showPage('stay')">🏠 Stay</div>
+  <div class="tab" onclick="showPage('weather')">🌦️ Weather</div>
+  <div class="tab" onclick="showPage('tips')">💡 Tips</div>
+</div>
+
+<!-- ===== OVERVIEW ===== -->
+<div id="overview" class="page active">
+  <div class="card">
+    <h3>🗺️ Trip at a Glance</h3>
+    <ul>
+      <li><strong>Apr 7 (Mon):</strong> Seattle → Ferry → Bainbridge → Port Angeles → Hurricane Ridge</li>
+      <li><strong>Apr 8 (Tue):</strong> Lake Crescent → Sol Duc Falls → Hot Springs → Forks</li>
+      <li><strong>Apr 9 (Wed):</strong> Hoh Rainforest → Ruby Beach → Rialto Beach → Kalaloch</li>
+      <li><strong>Apr 10 (Thu):</strong> Tree of Life → Quinault → Drive home → Ferry</li>
+    </ul>
+  </div>
+  <div class="card sky">
+    <h3>🎯 Why Olympic is EPIC</h3>
+    <p>Olympic National Park has <strong>three distinct ecosystems in a single park</strong> — alpine mountains, temperate rainforest, and wild Pacific coastline. Designated a UNESCO World Heritage Site in 1981, it protects the last significant old-growth forests in the contiguous US. Your boys will see ancient trees over 1,000 years old, tidepool sea creatures, and Roosevelt elk roaming freely.</p>
+  </div>
+  <div class="card sand">
+    <h3>💰 Estimated Trip Cost</h3>
+    <div class="cost-row"><span>Ferry (car + 2 adults, kids free) × 2</span><span>~$85</span></div>
+    <div class="cost-row"><span>Park Entrance (7-day vehicle pass)</span><span>$30</span></div>
+    <div class="cost-row"><span>AirBnB (3 nights)</span><span>~$400–600</span></div>
+    <div class="cost-row"><span>Meals (4 days)</span><span>~$250–350</span></div>
+    <div class="cost-row"><span>Gas</span><span>~$60–80</span></div>
+    <div class="cost-row"><span>Estimated Total</span><span>~$825–$1,145</span></div>
+    <p style="font-size:.76em;color:#888;margin-top:8px;">💡 America the Beautiful Annual Pass = $80, covers ALL national parks for a year!</p>
+  </div>
+  <div class="card moss">
+    <h3>📱 Essential Apps — Download BEFORE You Go</h3>
+    <ul>
+      <li>📡 <strong>WSDOT Ferries App</strong> — real-time ferry status</li>
+      <li>🗺️ <strong>Google Maps</strong> — download Olympic Peninsula offline</li>
+      <li>🌲 <strong>NPS App</strong> — park maps, trails, ranger info</li>
+      <li>🔦 <strong>AllTrails</strong> — trail ratings, GPS maps</li>
+      <li>🌤️ <strong>Weather.gov</strong> — most accurate PNW mountain weather</li>
+    </ul>
+    <p style="margin-top:8px;font-size:.82em;color:#c05400;font-weight:700;">⚠️ Cell service is VERY spotty. Download everything offline before leaving Seattle!</p>
+  </div>
+</div>
+
+<!-- ===== FERRY ===== -->
+<div id="ferry" class="page">
+  <div class="ferry-box">
+    <h3>⛴️ GOING THERE — Seattle → Bainbridge</h3>
+    <div class="ferry-row"><span>📍 Depart From</span><span>Pier 52, 801 Alaskan Way, Seattle</span></div>
+    <div class="ferry-row"><span>📍 Arrive At</span><span>270 Olympic Dr SE, Bainbridge Island</span></div>
+    <div class="ferry-row"><span>⏱️ Crossing Time</span><span>~35 minutes</span></div>
+    <div class="ferry-row"><span>🕐 Recommended</span><span>7:00–8:30 AM Mon</span></div>
+    <div class="ferry-row"><span>🚗 Car + Driver (one way)</span><span>~$19–21</span></div>
+    <div class="ferry-row"><span>👤 Adult passenger (one way)</span><span>~$11.05 each</span></div>
+    <div class="ferry-row"><span>👦 Youth 18 &amp; under</span><span>FREE 🎉</span></div>
+    <div class="ferry-row"><span>💵 Family Total (1 way)</span><span>~$41–43</span></div>
+    <div class="ferry-row"><span>🔄 Round Trip Estimate</span><span>~$82–86</span></div>
+    <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;">
+      <a href="https://wsdot.wa.gov/travel/washington-state-ferries/tickets" target="_blank" class="btn-link">🛒 Buy Tickets Online</a>
+      <a href="https://wsdot.wa.gov/travel/washington-state-ferries/schedules" target="_blank" class="btn-link">📅 Ferry Schedules</a>
+      <a href="https://wsdot.wa.gov/travel/washington-state-ferries" target="_blank" class="btn-link">🌐 WSF Main Site</a>
+    </div>
+    <div class="peak-warn">
+      ⚠️ <strong>Peak Hours to AVOID:</strong><br>
+      Weekday AM 6–9 AM Seattle → Bainbridge (commuter rush)<br>
+      Fri afternoon 3–7 PM westbound<br>
+      ✅ <strong>Best: Mon Apr 7 around 8–9 AM</strong><br><br>
+      💡 As of 2026 a 3% card surcharge applies — pay cash to avoid it!
+    </div>
+  </div>
+  <div class="ferry-box" style="background:linear-gradient(135deg,#023e8a,#03045e);">
+    <h3>⛴️ COMING BACK — Bainbridge → Seattle</h3>
+    <div class="ferry-row"><span>📍 Depart From</span><span>270 Olympic Dr SE, Bainbridge</span></div>
+    <div class="ferry-row"><span>📍 Arrive At</span><span>Pier 52, Downtown Seattle</span></div>
+    <div class="ferry-row"><span>🕐 Best Departure</span><span>3:00–5:00 PM Thu</span></div>
+    <div class="ferry-row"><span>💡 Note</span><span>Car fee both directions</span></div>
+    <a href="https://wsdot.wa.gov/travel/washington-state-ferries/schedules" target="_blank" class="btn-link">📅 Return Schedule</a>
+    <div class="peak-warn">
+      🚗 <strong>ALTERNATE:</strong> Edmonds → Kingston ferry (17 mi north on I-5). 30-min crossing, every 40–60 min.<br><br>
+      🚢 <strong>Bremerton:</strong> 60-min crossing, less frequent. Fine for return trip.
+    </div>
+  </div>
+  <div class="card">
+    <h3>📋 Ferry Tips for First-Timers</h3>
+    <ul>
+      <li>Arrive at Seattle terminal <strong>30–45 min before sailing</strong></li>
+      <li>Bainbridge route is <strong>first-come, first-served</strong></li>
+      <li>Let the kids go <strong>upstairs to the open deck</strong> — amazing Seattle skyline!</li>
+      <li>Small snack bar on ferry — coffee, cocoa, snacks</li>
+      <li>1.5-hr scenic drive on Hwy 101 after Bainbridge to Port Angeles</li>
+      <li>Download <strong>WSDOT Ferries app</strong> for real-time wait times</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== DAY 1 ===== -->
+<div id="day1" class="page">
+  <div class="day-header">
+    <div class="day-num">1</div>
+    <div class="day-info">
+      <h2>Monday, April 7 — Arrival Day</h2>
+      <p>Seattle → Ferry → Port Angeles → Hurricane Ridge</p>
+    </div>
+  </div>
+  <div class="section-title">🌅 Morning</div>
+  <div class="spot">
+    <div class="spot-head"><span class="spot-title">🚗 Leave Seattle</span><span class="spot-time">6:45 AM</span></div>
+    <p>Drive to Pier 52, 801 Alaskan Way. Grab drive-thru coffee on the way!</p>
+    <span class="tip">⏰ Aim to be in the car line by 7:15 AM for the ~8 AM sailing</span>
+    <a href="https://maps.google.com/?q=Pier+52+Seattle+Ferry+Terminal+801+Alaskan+Way+Seattle+WA" target="_blank" class="map-btn">📍 Google Maps</a>
+  </div>
+  <div class="spot">
+    <div class="spot-head"><span class="spot-title">⛴️ Seattle → Bainbridge Ferry</span><span class="spot-time">~8:10 AM</span></div>
+    <p>35-minute crossing across Puget Sound. Take the kids to the open deck for spectacular Seattle skyline views. Watch for seagulls and seals!</p>
+    <span class="tag kids">Kids Love This</span> <span class="tag wow">Epic Views</span>
+  </div>
+  <div class="spot">
+    <div class="spot-head"><span class="spot-title">🌲 Drive to Port Angeles via Hwy 101</span><span class="spot-time">9:00–10:30 AM</span></div>
+    <p>Gorgeous 1.5-hr drive. Quick stop in Sequim ("Skwim") — sunny microclimate, good for a leg stretch.</p>
+    <p class="history">📜 "Sequim" comes from the S'Klallam word meaning "quiet water." The Klallam tribe called this area home for thousands of years.</p>
+    <a href="https://maps.google.com/?q=Sequim+WA" target="_blank" class="map-btn">📍 Sequim on Maps</a>
+  </div>
+  <div class="section-title">☀️ Midday</div>
+  <div class="spot">
+    <div class="spot-head"><span class="spot-title">🏔️ Hurricane Ridge — #1 Must Do</span><span class="spot-time">11:30 AM – 3:00 PM</span></div>
+    <p>Drive 17 miles up to 5,242 ft. April may still have snow — the boys will LOVE it! Try the Cirque Rim Trail (1 mile, paved). Look for deer and marmots right on the path!</p>
+    <p class="history">📜 Built in the 1950s. On clear days you can see Victoria, BC — the same waters explored by Juan de Fuca in 1592.</p>
+    <span class="tip">💡 Call ahead: (360) 565-3131. Visitor center has restrooms, gift shop &amp; snacks.</span>
+    <span class="tag kids">Snow Play Possible!</span> <span class="tag wow">Panoramic Views</span>
+    <a href="https://maps.google.com/?q=Hurricane+Ridge+Visitor+Center+Olympic+National+Park" target="_blank" class="map-btn">📍 Google Maps</a>
+  </div>
+  <div class="section-title">🌇 Evening</div>
+  <div class="spot">
+    <div class="spot-head"><span class="spot-title">🏨 Check into AirBnB — Port Angeles</span><span class="spot-time">3:30 PM</span></div>
+    <p>Best base for Days 1–2. Pick up Junior Ranger booklets at the Olympic NP Visitor Center!</p>
+    <a href="https://www.airbnb.com/s/Port-Angeles--WA--United-States/homes?checkin=2025-04-07&checkout=2025-04-09&adults=2&children=2" target="_blank" class="map-btn" style="background:#ff5a5f;">🏠 Search AirBnB</a>
+  </div>
+  <div class="spot">
+    <div class="spot-head"><span class="spot-title">🍽️ Dinner: Downriggers on the Water</span><span class="spot-time">6:30 PM</span></div>
+    <p><strong>115 E Railroad Ave, Port Angeles</strong> — Waterfront views. Dungeness crab, chowder, fish &amp; chips. Kids menu available.</p>
+    <div class="meal-rating">⭐⭐⭐⭐½ TripAdvisor Top Pick</div>
+    <a href="https://maps.google.com/?q=Downriggers+on+the+Water+Port+Angeles" target="_blank" class="map-btn">📍 Directions</a>
+  </div>
+  <div class="audio-card" data-script="You are now standing at Hurricane Ridge, five thousand two hundred and forty two feet above sea level, high in the Olympic Mountains of Washington State. The sweeping panorama before you stretches from the Olympic peaks behind you, to the shimmering Strait of Juan de Fuca ahead, and on clear days, all the way to Canada beyond. These mountains were pushed up by massive tectonic forces over thirty five million years ago. The wildlife here — black-tailed deer, Olympic marmots, and Roosevelt elk — evolved in isolation, making them unique subspecies found nowhere else on Earth. The name Hurricane comes from the ferocious winds that can top one hundred miles per hour in winter storms. But on days like today... it is pure magic.">
+    <h4>🎧 Audio Guide — Hurricane Ridge</h4>
+    <div class="audio-script">You are now standing at Hurricane Ridge, 5,242 feet above sea level, high in the Olympic Mountains of Washington State. The sweeping panorama stretches from the Olympic peaks to the Strait of Juan de Fuca...</div>
+    <div class="audio-controls">
+      <button class="play-btn" onclick="playAudio(this)">▶ Play Audio Guide</button>
+      <button class="speed-btn active" onclick="setSpeed(this,0.9)">0.9×</button>
+      <button class="speed-btn" onclick="setSpeed(this,1.0)">1×</button>
+      <button class="speed-btn" onclick="setSpeed(this,1.2)">1.2×</button>
+      <button class="read-toggle" onclick="toggleScript(this)">Read full text ▾</button>
+    </div>
+    <div class="progress-bar"><div class="progress-fill"></div></div>
+  </div>
+</div>
+
+<!-- ===== DAY 2 ===== -->
+<div id="day2" class="page">
+  <div class="day-header">
+    <div class="day-num">2</div>
+    <div class="day-info">
+      <h2>Tuesday, April 8 — Mountains &amp; Hot Springs</h2>
+      <p>Lake Crescent → Sol Duc Falls → Hot Springs → Forks</p>
+    </div>
+  </div>
+  <div class="section-title">🌅 Morning</div>
+  <div class="spot">
+    <div class="spot-head"><span class="spot-title">☕ Breakfast: Chestnut Cottage</span><span class="spot-time">7:30 AM</span></div>
+    <p><strong>929 E Front St, Port Angeles</strong> — #1 rated breakfast on the peninsula. Crème brûlée French toast, Brie scrambles. Opens 7 AM!</p>
+    <div class="meal-rating">⭐⭐⭐⭐⭐ TripAdvisor #1 Breakfast</div>
+    <a href="https://maps.google.com/?q=Chestnut+Cottage+929+E+Front+St+Port+Angeles" target="_blank" class="map-btn">📍 Directions</a>
+  </div>
+  <div class="spot">
+    <div class="spot-head"><span class="spot-title">🏞️ Lake Crescent — Marymere Falls Hike</span><span class="spot-time">9:30 AM</span></div>
+    <p>2-mile round-trip through old-growth forest to a 90-foot waterfall. Perfect for both boys. The lake is impossibly blue-green — formed by a glacial landslide 7,000 years ago.</p>
+    <p class="history">📜 President Roosevelt visited this lake's lodge in 1937, the year he signed the proclamation creating Olympic National Park.</p>
+    <span class="tag kids">Perfect Family Hike</span> <span class="tag wow">90-ft Waterfall</span>
+    <a href="https://maps.google.com/?q=Marymere+Falls+Trailhead+Lake+Crescent+Olympic+National+Park" target="_blank" class="map-btn">📍 Google Maps</a>
+  </div>
+  <div class="section-title">☀️ Midday</div>
+  <div class="spot">
+    <div class="spot-head"><span class="spot-title">🌊 Sol Duc Falls + Hot Springs</span><span class="spot-time">12:00 – 3:30 PM</span></div>
+    <p><strong>Sol Duc Falls:</strong> Easy 1.6-mile round trip through old-growth forest draped in neon-green moss.<br><br>
+    <strong>Sol Duc Hot Springs:</strong> Natural geothermal pools ~100–104°F. Day use ~$15–20/adult. <strong>BRING SWIMSUITS &amp; TOWELS!</strong></p>
+    <p class="history">📜 "Sol Duc" means "Sparkling Water" in S'Klallam. Indigenous peoples used these thermal waters for healing ceremonies for centuries.</p>
+    <span class="tag kids">Boys Will Love the Pools!</span> <span class="tag wow">Natural Hot Springs</span>
+    <a href="https://maps.google.com/?q=Sol+Duc+Hot+Springs+Olympic+National+Park" target="_blank" class="map-btn">📍 Google Maps</a>
+  </div>
+  <div class="section-title">🌇 Evening</div>
+  <div class="spot">
+    <div class="spot-head"><span class="spot-title">🏨 Drive to Forks — Check In</span><span class="spot-time">4:30 PM</span></div>
+    <p>Forks — the rainy town made famous by the Twilight series! Closest town to the Hoh Rainforest. Look for Twilight murals around town!</p>
+    <a href="https://www.airbnb.com/s/Forks--WA--United-States/homes?checkin=2025-04-08&checkout=2025-04-09&adults=2&children=2" target="_blank" class="map-btn" style="background:#ff5a5f;">🏠 AirBnB in Forks</a>
+  </div>
+  <div class="spot">
+    <div class="spot-head"><span class="spot-title">🍕 Dinner: Pacific Pizza</span><span class="spot-time">6:30 PM</span></div>
+    <p><strong>870 S Forks Ave, Forks</strong> — Beloved local pizza. Huge portions, kids menu.</p>
+    <div class="meal-rating">⭐⭐⭐⭐ "Large kids menu, great after hiking"</div>
+    <a href="https://maps.google.com/?q=Pacific+Pizza+870+S+Forks+Ave+Forks+WA" target="_blank" class="map-btn">📍 Directions</a>
+  </div>
+  <div class="audio-card" data-script="The forest around Sol Duc represents one of the rarest ecosystems in the world: a temperate rainforest. Only seven exist on Earth, and three of them are right here in Olympic National Park. This forest is ancient — some of the Sitka spruce and Douglas fir trees you are walking past began growing before the year one thousand. The water rushing through Sol Duc Falls has carved these rocks for tens of thousands of years since the last ice age. The steam rising from the hot springs comes from deep geothermal activity — rainwater that seeps miles underground, is heated by the Earth's core, and rises again as mineral-rich thermal water. Indigenous people knew exactly what this was: a gift from the earth.">
+    <h4>🎧 Audio Guide — Lake Crescent &amp; Sol Duc</h4>
+    <div class="audio-script">The forest around Sol Duc represents one of the rarest ecosystems in the world: a temperate rainforest. Only seven exist on Earth, and three of them are right here in Olympic National Park...</div>
+    <div class="audio-controls">
+      <button class="play-btn" onclick="playAudio(this)">▶ Play Audio Guide</button>
+      <button class="speed-btn active" onclick="setSpeed(this,0.9)">0.9×</button>
+      <button class="speed-btn" onclick="setSpeed(this,1.0)">1×</button>
+      <button class="speed-btn" onclick="setSpeed(this,1.2)">1.2×</button>
+      <button class="read-toggle" onclick="toggleScript(this)">Read full text ▾</button>
+    </div>
+    <div class="progress-bar"><div class="progress-fill"></div></div>
+  </div>
+</div>
+
+<!-- ===== DAY 3 ===== -->
+<div id="day3" class="page">
+  <div class="day-header">
+    <div class="day-num">3</div>
+    <div class="day-info">
+      <h2>Wednesday, April 9 — Rainforest &amp; Wild Coast</h2>
+      <p>Hoh Rainforest → Ruby Beach → Rialto Beach</p>
+    </div>
+  </div>
+  <div class="section-title">🌅 Morning</div>
+  <div class="spot">
+    <div class="spot-head"><span class="spot-title">⚡ Arrive at Hoh Rainforest EARLY!</span><span class="spot-time">8:00 AM — CRITICAL!</span></div>
+    <p>Parking fills completely by 10 AM in spring. Arrive before 9 AM or face 1–2 hour waits. At 8 AM you get the magical forest nearly to yourself.</p>
+    <p class="history">📜 The Hoh receives 140–170 inches of rain per year. The Hoh tribe have lived along the Hoh River for thousands of years.</p>
+    <a href="https://maps.google.com/?q=Hoh+Rain+Forest+Visitor+Center+Olympic+National+Park" target="_blank" class="map-btn">📍 Google Maps</a>
+  </div>
+  <div class="spot">
+    <div class="spot-head"><span class="spot-title">🌿 Hall of Mosses Trail</span><span class="spot-time">8:30 – 9:30 AM</span></div>
+    <p>0.8-mile easy loop — <strong>THE most magical trail in the entire park.</strong> Ancient maples draped in thick curtains of electric-green moss. Giant nurse logs are climbable and irresistible for kids!</p>
+    <span class="tip">💡 A light drizzle makes the forest even MORE beautiful. Embrace it!</span>
+    <span class="tag wow">UNESCO World Heritage</span> <span class="tag kids">Climb the Nurse Logs!</span>
+  </div>
+  <div class="section-title">☀️ Midday</div>
+  <div class="spot">
+    <div class="spot-head"><span class="spot-title">🏖️ Ruby Beach</span><span class="spot-time">12:30 – 2:30 PM</span></div>
+    <p>Arguably the most dramatic beach in the continental US. Massive sea stacks, driftwood the size of school buses, ruby-colored rocks, crashing waves.</p>
+    <p class="history">📜 The "ruby" name comes from garnet flecks in the dark sand — traditional homeland of the Quileute and Quinault peoples.</p>
+    <span class="tip">💡 Pack a picnic! Eat on the driftwood watching Pacific waves crash.</span>
+    <span class="tag wow">Most Dramatic Beach in US</span> <span class="tag kids">Tide Pools &amp; Sea Stacks</span>
+    <a href="https://maps.google.com/?q=Ruby+Beach+Olympic+National+Park" target="_blank" class="map-btn">📍 Google Maps</a>
+  </div>
+  <div class="section-title">🌇 Afternoon</div>
+  <div class="spot">
+    <div class="spot-head"><span class="spot-title">🕳️ Rialto Beach — Hole-in-the-Wall</span><span class="spot-time">3:30 – 5:30 PM</span></div>
+    <p>Walk 1.5 miles up wild Pacific beach to a massive sea arch you can walk through at low tide! Kids absolutely love this.</p>
+    <span class="tip">💡 Check tideschart.com — low tide required to walk through the arch.</span>
+    <span class="tag wow">Walk Through a Sea Arch!</span> <span class="tag kids">Wild Beach Adventure</span>
+    <a href="https://maps.google.com/?q=Rialto+Beach+Hole+in+the+Wall+Olympic+National+Park" target="_blank" class="map-btn">📍 Google Maps</a>
+  </div>
+  <div class="spot">
+    <div class="spot-head"><span class="spot-title">🍽️ Dinner + Stay near Kalaloch/Forks</span><span class="spot-time">7:00 PM</span></div>
+    <p><strong>The In Place</strong> (Forks) — Large kids menu, consistent quality, no long wait.</p>
+    <a href="https://www.airbnb.com/s/Kalaloch--WA--United-States/homes?checkin=2025-04-09&checkout=2025-04-10&adults=2&children=2" target="_blank" class="map-btn" style="background:#ff5a5f;">🏠 AirBnB near Kalaloch</a>
+    <a href="https://maps.google.com/?q=The+In+Place+Forks+WA" target="_blank" class="map-btn">📍 Restaurant</a>
+  </div>
+  <div class="audio-card" data-script="The Hall of Mosses is one of Earth's most extraordinary places. You are standing inside a temperate rainforest that has been continuously growing for over ten thousand years since the last ice age. The bigleaf maple trees above you can live five hundred years, and the moss hanging from every branch grows so thick it can weigh more than the tree limb itself. Everything here is connected. Fallen nurse logs — ancient trees that have died — become the nurseries for the next generation of trees, which sprout along the log like a row of soldiers. In fifty years, when the nurse log has decomposed entirely, you will see a perfect line of mature trees growing on stilts — the colonnades. This forest breathes. This forest remembers.">
+    <h4>🎧 Audio Guide — Hoh Rainforest</h4>
+    <div class="audio-script">The Hall of Mosses is one of Earth's most extraordinary places. You are standing inside a temperate rainforest that has been continuously growing for over ten thousand years...</div>
+    <div class="audio-controls">
+      <button class="play-btn" onclick="playAudio(this)">▶ Play Audio Guide</button>
+      <button class="speed-btn active" onclick="setSpeed(this,0.9)">0.9×</button>
+      <button class="speed-btn" onclick="setSpeed(this,1.0)">1×</button>
+      <button class="speed-btn" onclick="setSpeed(this,1.2)">1.2×</button>
+      <button class="read-toggle" onclick="toggleScript(this)">Read full text ▾</button>
+    </div>
+    <div class="progress-bar"><div class="progress-fill"></div></div>
+  </div>
+</div>
+
+<!-- ===== DAY 4 ===== -->
+<div id="day4" class="page">
+  <div class="day-header">
+    <div class="day-num">4</div>
+    <div class="day-info">
+      <h2>Thursday, April 10 — Heading Home</h2>
+      <p>Tree of Life → Quinault → Drive back → Ferry</p>
+    </div>
+  </div>
+  <div class="section-title">🌅 Morning</div>
+  <div class="spot">
+    <div class="spot-head"><span class="spot-title">☕ Breakfast: First Street Haven</span><span class="spot-time">7:30 AM</span></div>
+    <p><strong>107 E 1st St, Port Angeles</strong> — Belgian waffles, Benedicts, homemade pies. Opens early!</p>
+    <div class="meal-rating">⭐⭐⭐⭐½ Great for travel day</div>
+    <a href="https://maps.google.com/?q=First+Street+Haven+107+E+1st+St+Port+Angeles" target="_blank" class="map-btn">📍 Directions</a>
+  </div>
+  <div class="spot">
+    <div class="spot-head"><span class="spot-title">🌳 Tree of Life — Kalaloch</span><span class="spot-time">8:30 AM</span></div>
+    <p>A 5-minute walk to a Sitka spruce whose roots hang over a completely eroded cave — yet it still grows. Kids will be absolutely amazed.</p>
+    <span class="tag wow">Defies Gravity!</span> <span class="tag kids">Instagram Moment!</span>
+    <a href="https://maps.google.com/?q=Tree+of+Life+Kalaloch+Olympic+National+Park" target="_blank" class="map-btn">📍 Google Maps</a>
+  </div>
+  <div class="section-title">☀️ Midday</div>
+  <div class="spot">
+    <div class="spot-head"><span class="spot-title">🍔 Lunch: Hook &amp; Line Pub</span><span class="spot-time">12:00 PM</span></div>
+    <p><strong>Port Angeles</strong> — Northwest fish &amp; chips, clam chowder. Quick family lunch before the ferry.</p>
+    <a href="https://maps.google.com/?q=Hook+and+Line+Pub+Port+Angeles+WA" target="_blank" class="map-btn">📍 Map</a>
+  </div>
+  <div class="section-title">🌇 Afternoon</div>
+  <div class="spot">
+    <div class="spot-head"><span class="spot-title">⛴️ Return Ferry Home</span><span class="spot-time">3:00–4:00 PM sailing</span></div>
+    <p>Get to Bainbridge Island terminal 30–45 min early. Avoid 5–7 PM commuter rush. Kids celebrate on the top deck!</p>
+    <span class="tip">💡 Check the WSDOT app for real-time wait times before heading to the terminal.</span>
+    <a href="https://maps.google.com/?q=Bainbridge+Island+Ferry+Terminal+270+Olympic+Dr+SE" target="_blank" class="map-btn">📍 Bainbridge Terminal</a>
+  </div>
+  <div class="audio-card" data-script="You are standing at the edge of the North American continent, where the Olympic Mountains meet the Pacific Ocean in one of the most protected wild coastlines in the United States. The rocks and sea stacks you see offshore were once part of the ocean floor, scraped up by the same tectonic collision that built the Olympic Mountains thirty five million years ago. The driftwood logs on this beach were transported here by rivers from ancient forests miles inland. The Quinault and Quileute nations who have lived on this coastline for thousands of years call this their home, and their sovereign lands still border this park today. As you watch the Pacific waves roll in from as far away as Japan, remember: this wildness is protected. There are no roads along this coast. The way you came in is the only way out. This is how it should be.">
+    <h4>🎧 Audio Guide — Kalaloch &amp; the Pacific Coast</h4>
+    <div class="audio-script">You are standing at the edge of the North American continent, where the Olympic Mountains meet the Pacific Ocean in one of the most protected wild coastlines in the United States...</div>
+    <div class="audio-controls">
+      <button class="play-btn" onclick="playAudio(this)">▶ Play Audio Guide</button>
+      <button class="speed-btn active" onclick="setSpeed(this,0.9)">0.9×</button>
+      <button class="speed-btn" onclick="setSpeed(this,1.0)">1×</button>
+      <button class="speed-btn" onclick="setSpeed(this,1.2)">1.2×</button>
+      <button class="read-toggle" onclick="toggleScript(this)">Read full text ▾</button>
+    </div>
+    <div class="progress-bar"><div class="progress-fill"></div></div>
+  </div>
+</div>
+
+<!-- ===== RESTAURANTS ===== -->
+<div id="restaurants" class="page">
+  <div class="card"><h3>🗓️ 4-Day Meal Plan — Family of 4</h3><p style="font-size:.82em;color:#555;">All top-rated · Kid-friendly options noted</p></div>
+  <div class="card sand">
+    <h3>📅 Day 1 — Monday Apr 7</h3>
+    <div style="margin-bottom:12px;"><span class="meal-label b">Breakfast</span><div class="meal-name">Grab &amp; Go from Seattle</div><div class="meal-note">Drive-thru coffee — early ferry day!</div></div>
+    <div style="margin-bottom:12px;"><span class="meal-label l">Lunch</span><div class="meal-name">Granny's Cafe — Hwy 101</div><div class="meal-note">Classic diner · Homemade pies · Soft serve ice cream · Beloved roadside stop</div><div class="meal-rating">⭐⭐⭐⭐</div><a href="https://maps.google.com/?q=Granny%27s+Cafe+Highway+101+Port+Angeles" target="_blank" class="map-btn">📍 Map</a></div>
+    <div><span class="meal-label d">Dinner</span><div class="meal-name">🌊 Downriggers on the Water</div><div class="meal-note">115 E Railroad Ave · Waterfront · Dungeness crab, chowder, fish &amp; chips, kids menu</div><div class="meal-rating">⭐⭐⭐⭐½</div><a href="https://maps.google.com/?q=Downriggers+on+the+Water+Port+Angeles+WA" target="_blank" class="map-btn">📍 Map</a></div>
+  </div>
+  <div class="card moss">
+    <h3>📅 Day 2 — Tuesday Apr 8</h3>
+    <div style="margin-bottom:12px;"><span class="meal-label b">Breakfast</span><div class="meal-name">☕ Chestnut Cottage</div><div class="meal-note">929 E Front St · Crème brûlée French toast, Brie scrambles, opens 7 AM</div><div class="meal-rating">⭐⭐⭐⭐⭐ #1 Breakfast on Peninsula</div><a href="https://maps.google.com/?q=Chestnut+Cottage+929+E+Front+St+Port+Angeles" target="_blank" class="map-btn">📍 Map</a></div>
+    <div style="margin-bottom:12px;"><span class="meal-label l">Lunch</span><div class="meal-name">Picnic at Lake Crescent Lodge</div><div class="meal-note">Pack sandwiches, eat overlooking the impossibly blue-green lake.</div></div>
+    <div><span class="meal-label d">Dinner</span><div class="meal-name">🍕 Pacific Pizza — Forks</div><div class="meal-note">870 S Forks Ave · Large kids menu, big portions</div><div class="meal-rating">⭐⭐⭐⭐</div><a href="https://maps.google.com/?q=Pacific+Pizza+Forks+WA" target="_blank" class="map-btn">📍 Map</a></div>
+  </div>
+  <div class="card sky">
+    <h3>📅 Day 3 — Wednesday Apr 9</h3>
+    <div style="margin-bottom:12px;"><span class="meal-label b">Breakfast</span><div class="meal-name">🌿 New Day Eatery</div><div class="meal-note">106 E First St, Port Angeles · Organic, smoothie bowls, amazing waffles</div><div class="meal-rating">⭐⭐⭐⭐½</div><a href="https://maps.google.com/?q=New+Day+Eatery+Port+Angeles+WA" target="_blank" class="map-btn">📍 Map</a></div>
+    <div style="margin-bottom:12px;"><span class="meal-label l">Lunch</span><div class="meal-name">🌲 Picnic at Ruby Beach</div><div class="meal-note">Sit on massive driftwood and watch Pacific waves crash. Unforgettable!</div></div>
+    <div><span class="meal-label d">Dinner</span><div class="meal-name">🎭 The In Place — Forks</div><div class="meal-note">Large kids menu, consistent quality, no long wait</div><div class="meal-rating">⭐⭐⭐⭐</div><a href="https://maps.google.com/?q=The+In+Place+Forks+WA" target="_blank" class="map-btn">📍 Map</a></div>
+  </div>
+  <div class="card accent">
+    <h3>📅 Day 4 — Thursday Apr 10</h3>
+    <div style="margin-bottom:12px;"><span class="meal-label b">Breakfast</span><div class="meal-name">🧇 First Street Haven</div><div class="meal-note">107 E 1st St, Port Angeles · Belgian waffles, Benedicts, opens early</div><div class="meal-rating">⭐⭐⭐⭐½</div><a href="https://maps.google.com/?q=First+Street+Haven+107+E+1st+St+Port+Angeles" target="_blank" class="map-btn">📍 Map</a></div>
+    <div style="margin-bottom:12px;"><span class="meal-label l">Lunch</span><div class="meal-name">🐟 Hook &amp; Line Pub</div><div class="meal-note">Port Angeles · Fish &amp; chips, clam chowder before the ferry</div><div class="meal-rating">⭐⭐⭐⭐</div><a href="https://maps.google.com/?q=Hook+and+Line+Pub+Port+Angeles+WA" target="_blank" class="map-btn">📍 Map</a></div>
+    <div><span class="meal-label d">Dinner</span><div class="meal-name">🏠 Back in Seattle! Celebrate at your favorite local spot.</div></div>
+  </div>
+</div>
+
+<!-- ===== STAY ===== -->
+<div id="stay" class="page">
+  <div class="card"><h3>🏠 AirBnB Strategy</h3><p>Book 2 stays: Port Angeles for nights 1–2, Forks/Kalaloch for night 3. Minimizes driving, maximizes park time.</p></div>
+  <div class="airbnb-card">
+    <h4>🌲 Nights 1 &amp; 2 — Port Angeles</h4>
+    <p>Best base for Hurricane Ridge, Lake Crescent &amp; Sol Duc. Restaurants, grocery stores, NP Visitor Center nearby. Filter for "full kitchen." Budget $130–220/night.</p>
+    <a href="https://www.airbnb.com/s/Port-Angeles--WA--United-States/homes?checkin=2025-04-07&checkout=2025-04-09&adults=2&children=2&room_types%5B%5D=Entire%20home%2Fapt" target="_blank" class="airbnb-btn">🔍 Search Port Angeles AirBnBs</a>
+  </div>
+  <div class="airbnb-card">
+    <h4>🌊 Night 3 — Forks or Kalaloch</h4>
+    <p>Close to Hoh Rainforest and Ruby Beach. <strong>Kalaloch Lodge</strong> inside the park has ocean-view cabins — book at olympicnationalparks.com.</p>
+    <a href="https://www.airbnb.com/s/Forks--WA--United-States/homes?checkin=2025-04-09&checkout=2025-04-10&adults=2&children=2&room_types%5B%5D=Entire%20home%2Fapt" target="_blank" class="airbnb-btn">🔍 Search Forks AirBnBs</a>
+  </div>
+  <div class="card moss">
+    <h3>💡 AirBnB Booking Tips</h3>
+    <ul>
+      <li>Book ASAP — April is spring season, fills fast</li>
+      <li>Filter for "full kitchen" — make picnic lunches, save money</li>
+      <li>Ask host about cell signal &amp; WiFi — many rural spots have none</li>
+      <li>Look for elk sightings in yard — part of the magic!</li>
+      <li>Check flexible cancellation — spring weather is unpredictable</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== WEATHER ===== -->
+<div id="weather" class="page">
+  <div class="card"><h3>🌦️ April Weather on the Olympic Peninsula</h3><p>Variable Pacific Northwest spring. Be prepared for everything in a single day. Rainforest is most vibrant green in April!</p></div>
+  <div class="weather-grid">
+    <div class="w-card"><div class="w-icon">🌡️</div><div class="w-val">45–58°F</div><div class="w-label">Typical daytime highs</div></div>
+    <div class="w-card"><div class="w-icon">🌧️</div><div class="w-val">Expect Rain</div><div class="w-label">Light to moderate showers</div></div>
+    <div class="w-card"><div class="w-icon">🏔️</div><div class="w-val">Snow Possible</div><div class="w-label">Hurricane Ridge at 5,200 ft</div></div>
+    <div class="w-card"><div class="w-icon">💨</div><div class="w-val">Windy</div><div class="w-label">Coastal areas very breezy</div></div>
+  </div>
+  <div class="pack-list">
+    <h3>🎒 Packing List — Family of 4</h3>
+    <div class="pack-section">MUST HAVE 🔴</div>
+    <div class="pack-item"><div class="pack-icon must">🧥</div>Waterproof rain jacket — every person</div>
+    <div class="pack-item"><div class="pack-icon must">👟</div>Waterproof hiking shoes/boots — trails are muddy</div>
+    <div class="pack-item"><div class="pack-icon must">👖</div>Quick-dry or waterproof pants</div>
+    <div class="pack-item"><div class="pack-icon must">🧤</div>Gloves + warm hat — Hurricane Ridge near freezing!</div>
+    <div class="pack-item"><div class="pack-icon must">🏊</div>Swimsuits + towels — Sol Duc Hot Springs!</div>
+    <div class="pack-item"><div class="pack-icon must">💧</div>Reusable water bottles</div>
+    <div class="pack-section">GOOD TO HAVE 🟡</div>
+    <div class="pack-item"><div class="pack-icon good">🧅</div>Fleece mid-layer under rain shell</div>
+    <div class="pack-item"><div class="pack-icon good">🔭</div>Binoculars — elk, deer, marmots, bald eagles!</div>
+    <div class="pack-item"><div class="pack-icon good">🎒</div>Small daypacks for each child</div>
+    <div class="pack-item"><div class="pack-icon good">🌡️</div>Sunscreen — altitude sun burns through clouds</div>
+    <div class="pack-item"><div class="pack-icon good">🍎</div>Trail snacks: granola bars, fruit, jerky</div>
+    <div class="pack-section">NICE TO HAVE 🟢</div>
+    <div class="pack-item"><div class="pack-icon nice">📸</div>Camera or phone with zoom — wildlife shots!</div>
+    <div class="pack-item"><div class="pack-icon nice">🃏</div>Card games for rainy evening at AirBnB</div>
+    <div class="pack-item"><div class="pack-icon nice">🎭</div>Glow sticks for evening outdoor fun!</div>
+  </div>
+  <div class="card accent" style="margin-top:14px;">
+    <h3>⚠️ April-Specific Warnings</h3>
+    <ul>
+      <li><strong>Hurricane Ridge road can close</strong> due to snow — call (360) 565-3131</li>
+      <li><strong>Hoh parking fills by 10 AM</strong> — arrive before 9 AM!</li>
+      <li><strong>Tides matter at Rialto Beach</strong> — check tideschart.com</li>
+      <li>Cell service minimal inside park — offline GPS essential</li>
+      <li>Gas up in Port Angeles or Forks — NO gas inside the park</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== TIPS ===== -->
+<div id="tips" class="page">
+  <div class="card"><h3>💡 Everything You Didn't Think to Ask</h3><p style="font-size:.82em;color:#555;">Insider knowledge that makes the difference.</p></div>
+  <div class="card moss">
+    <div class="tip-item"><span class="tip-icon">🎖️</span><div class="tip-text"><strong>Junior Ranger Program — DO THIS!</strong> Free booklets at any visitor center. Boys complete activities, take an oath, earn an official badge from a park ranger. They'll be proud of this forever.</div></div>
+    <div class="tip-item"><span class="tip-icon">🦌</span><div class="tip-text"><strong>Wildlife Safety:</strong> Roosevelt elk weigh 800 lbs — stay 75 feet away. Never feed wildlife. Black bears present — don't leave food in car.</div></div>
+    <div class="tip-item"><span class="tip-icon">🚗</span><div class="tip-text"><strong>No Interior Park Roads:</strong> Drive around the perimeter on Hwy 101. Budget 1–1.5 hrs between major zones. The drives are gorgeous.</div></div>
+    <div class="tip-item"><span class="tip-icon">⛽</span><div class="tip-text"><strong>Fill Gas Before Remote Areas:</strong> No gas in the park. Fill up in Port Angeles and Forks. Gas is 30–50 cents higher on the peninsula.</div></div>
+    <div class="tip-item"><span class="tip-icon">📶</span><div class="tip-text"><strong>Zero Cell Service in Most of the Park:</strong> Verizon has best coverage. Download Google Maps, NPS app, AllTrails offline before leaving Port Angeles.</div></div>
+    <div class="tip-item"><span class="tip-icon">🧊</span><div class="tip-text"><strong>Grocery Shop in Port Angeles:</strong> Stock up at QFC or Walmart. Prices inside the park are expensive. Great picnic = pack it yourself.</div></div>
+    <div class="tip-item"><span class="tip-icon">🌊</span><div class="tip-text"><strong>Tide Pools for Boys:</strong> Beach 4 near Kalaloch — sea stars, anemones, purple urchins, hermit crabs. Best at -1 to 0 ft tide (check tideschart.com).</div></div>
+    <div class="tip-item"><span class="tip-icon">🌧️</span><div class="tip-text"><strong>Embrace the Rain:</strong> The rainforest is MORE beautiful in the rain. The moss glows, waterfalls run full force. Don't skip a day because of drizzle!</div></div>
+    <div class="tip-item"><span class="tip-icon">💳</span><div class="tip-text"><strong>Park Fee Hack:</strong> 7-day car pass = $30. America the Beautiful Annual Pass = $80, covers ALL national parks for a year. Mt. Rainier is nearby!</div></div>
+    <div class="tip-item"><span class="tip-icon">🦅</span><div class="tip-text"><strong>Bald Eagles:</strong> Very common near Hoh River and Lake Crescent. Your boys will lose their minds!</div></div>
+    <div class="tip-item"><span class="tip-icon">🏥</span><div class="tip-text"><strong>Nearest Hospitals:</strong> Olympic Medical Center, Port Angeles: (360) 417-7000. Forks Community Hospital: (360) 374-6271. Save before you lose signal.</div></div>
+    <div class="tip-item"><span class="tip-icon">🌐</span><div class="tip-text"><strong>UNESCO World Heritage &amp; Biosphere Reserve:</strong> One of the most protected natural places on the planet. Tell your boys that — it's cool!</div></div>
+  </div>
+  <div class="card sky links-card">
+    <h3>🔗 Key Links &amp; Resources</h3>
+    <a href="https://www.nps.gov/olym" target="_blank">🏞️ Olympic National Park — Official Site</a>
+    <a href="https://wsdot.wa.gov/travel/washington-state-ferries" target="_blank">⛴️ Washington State Ferries — Official Site</a>
+    <a href="https://wsdot.wa.gov/travel/washington-state-ferries/tickets" target="_blank">🛒 Buy Ferry Tickets Online</a>
+    <a href="https://wsdot.wa.gov/travel/washington-state-ferries/schedules" target="_blank">📅 Ferry Schedules — All Routes</a>
+    <a href="https://tideschart.com/United-States/Washington/Jefferson-County/La-Push/" target="_blank">🌊 La Push Tide Chart (Rialto / Ruby Beach)</a>
+    <a href="https://www.alltrails.com/parks/us/washington/olympic-national-park" target="_blank">🌲 Olympic AllTrails — Family Hikes</a>
+    <a href="https://forecast.weather.gov/MapClick.php?CityName=Port+Angeles&state=WA" target="_blank">🌡️ Weather.gov — Port Angeles Forecast</a>
+    <a href="https://www.nps.gov/kids/become-a-junior-ranger.htm" target="_blank">🎖️ Junior Ranger Program</a>
+    <a href="https://www.hurricaneridge.com/" target="_blank">🏔️ Hurricane Ridge — Road Conditions</a>
+    <a href="https://www.olympicnationalparks.com/lodging/kalaloch-lodge/" target="_blank">🏨 Kalaloch Lodge — Book Direct</a>
+  </div>
+</div>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const tabs = ['overview','ferry','day1','day2','day3','day4','restaurants','stay','weather','tips'];
+  document.querySelectorAll('.tab')[tabs.indexOf(id)].classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ── TEXT-TO-SPEECH ──
+let curUtter = null, curBtn = null, curCard = null, globalRate = 0.9;
+
+function playAudio(btn) {
+  const card = btn.closest('.audio-card');
+  const script = card.getAttribute('data-script');
+  const fill = card.querySelector('.progress-fill');
+  const bar = card.querySelector('.progress-bar');
+  if (curUtter && curCard === card) {
+    speechSynthesis.cancel();
+    resetBtn(curBtn, curCard);
+    curUtter = curBtn = curCard = null;
+    return;
+  }
+  if (curUtter) { speechSynthesis.cancel(); resetBtn(curBtn, curCard); }
+  const u = new SpeechSynthesisUtterance(script);
+  u.rate = globalRate; u.pitch = 1.0; u.volume = 1.0;
+  const voices = speechSynthesis.getVoices();
+  const v = voices.find(v => v.lang.startsWith('en') && (v.name.includes('Google') || v.name.includes('Samantha') || v.name.includes('Daniel')))
+         || voices.find(v => v.lang.startsWith('en')) || voices[0];
+  if (v) u.voice = v;
+  u.onboundary = e => { if (e.name==='word') fill.style.width = Math.min(100,(e.charIndex/script.length)*100)+'%'; };
+  u.onstart = () => { btn.textContent='⏹ Stop'; btn.style.background='rgba(231,111,81,.5)'; bar.style.display='block'; fill.style.width='0%'; };
+  u.onend = u.onerror = () => {
+    resetBtn(btn, card);
+    fill.style.width='100%';
+    setTimeout(()=>{ bar.style.display='none'; fill.style.width='0%'; }, 1000);
+    curUtter = curBtn = curCard = null;
+  };
+  curUtter = u; curBtn = btn; curCard = card;
+  speechSynthesis.speak(u);
+}
+
+function resetBtn(btn, card) {
+  if (!btn) return;
+  btn.textContent = '▶ Play Audio Guide';
+  btn.style.background = '';
+  const b = card.querySelector('.progress-bar');
+  if (b) b.style.display = 'none';
+}
+
+function setSpeed(btn, rate) {
+  globalRate = rate;
+  const card = btn.closest('.audio-card');
+  card.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (curCard === card && curUtter) { speechSynthesis.cancel(); setTimeout(()=>playAudio(curBtn),100); }
+}
+
+function toggleScript(btn) {
+  const s = btn.closest('.audio-card').querySelector('.audio-script');
+  s.classList.toggle('expanded');
+  btn.textContent = s.classList.contains('expanded') ? 'Hide text ▴' : 'Read full text ▾';
+}
+
+if (speechSynthesis.onvoiceschanged !== undefined)
+  speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
+</script>
+</body>
+</html>
